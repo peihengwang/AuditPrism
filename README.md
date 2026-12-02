@@ -80,6 +80,7 @@ The total risk score ranges from 0 to 100.
 
 ## Project Structure
 
+```text
 AuditPrism/
 ├── src/
 │   ├── AuditApp.java
@@ -94,6 +95,7 @@ AuditPrism/
 │   └── audit_report.txt
 ├── README.md
 └── .gitignore
+```
 
 - **AuditApp.java** — Main application that coordinates transaction data import, summary calculations, duplicate detection, risk analysis, and report export.
 - **Transaction.java** — Represents an individual financial transaction.
