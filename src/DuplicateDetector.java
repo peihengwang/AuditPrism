@@ -29,11 +29,17 @@ public class DuplicateDetector {
 	
 	// Detect and Output potential duplicate transactions
 	
-	public static void detect(ArrayList<Transaction> transactions) {
+	public static String detect(ArrayList<Transaction> transactions) {
 		
-		System.out.println("=== Potential Duplicate Pairs ===");
+		// Create a StringBuilder to store the duplicate detection report.
+		StringBuilder report = new StringBuilder();
 		
+		report.append("=== Potential Duplicate Pairs ===\n");
+		
+		// Count potential duplicate pairs.
 		int count =0;
+		
+		// Compare each transaction with subsequent transactions.
 		for(int i=0; i<transactions.size(); i++) {
 			for(int j=i+1; j<transactions.size(); j++) {
 				
@@ -42,26 +48,37 @@ public class DuplicateDetector {
 				
 				if(sameInvoice(t1,t2) || sameDetails(t1,t2) || sameId(t1, t2)) {
 					count++;
-					System.out.println();
-					System.out.println("Potential Duplicate Pair "+ count);
-					System.out.println(t1);
-					System.out.println(t2);
-					if (sameInvoice(t1, t2)) {
-					    System.out.println("Flag: Matching invoice");
+					
+					// Append the duplicate pair number.
+					// Update in v0.4 replacing System.out with report output.
+					report.append("\n");
+                    report.append("Potential Duplicate Pair ");
+                    report.append(count);
+                    report.append("\n");
+					
+                    // Append the corresponding risk flags.
+                    if (sameInvoice(t1, t2)) {
+                    	report.append("Flag: Matching invoice\n");
 					}
 
 					if (sameDetails(t1, t2)) {
-					    System.out.println("Flag: Matching transaction details");
+						report.append("Flag: Matching transaction details\n");
 					}
 					if (sameId(t1, t2)) {
-					    System.out.println("Flag: Matching ID");
+						report.append("Flag: Matching ID\n");
 					}
 				}
 				
 			}
 		}
-		System.out.println();
-		System.out.println("Total Potential Duplicate Pairs "+ count);
+		// Append the total number of potential duplicate pairs.
+        report.append("\n");
+        report.append("Total Potential Duplicate Pairs ");
+        report.append(count);
+        report.append("\n");
+
+        // Convert the StringBuilder into a String and return it.
+        return report.toString();
 	}
 	
 

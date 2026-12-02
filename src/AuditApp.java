@@ -1,11 +1,11 @@
 
 import java.io.File;
-import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class AuditApp {
-	 public static void main(String[] args) throws FileNotFoundException {
+	 public static void main(String[] args) throws IOException {
 
 	        ArrayList<Transaction> transactions = new ArrayList<Transaction>();
 
@@ -80,9 +80,15 @@ public class AuditApp {
 	        System.out.printf("Largest Transaction: $%.2f%n", max);
 	        System.out.printf("Average Transaction: $%.2f%n", ave);
 	        System.out.println("Above $5000 Transaction: "+ count);
+	        
 	        // V0.2
+	        //System.out.println();
+	        //DuplicateDetector.detect(transactions);
+	        
+	        // v0.4: Generate the duplicate detection report.
+	        String duplicateReport = DuplicateDetector.detect(transactions);
 	        System.out.println();
-	        DuplicateDetector.detect(transactions);
+	        System.out.print(duplicateReport);
 	        
 	        // v0.3: Calculate audit risk scores
 	        RiskScorer.calculateScores(transactions);
@@ -141,6 +147,19 @@ public class AuditApp {
 	        System.out.println("High Risk: " + highCount);
 	        System.out.println("Medium Risk: " + mediumCount);
 	        System.out.println("Low Risk: " + lowCount);
-	  }
+	        
+	     // v0.4: Export the audit report to a text file.
+	        ReportExporter.exportTextReport(
+	            transactions,
+	            sortedTransactions,
+	            total,
+	            max,
+	            ave,
+	            count,
+	            highCount,
+	            mediumCount,
+	            lowCount,
+	            duplicateReport);
+	        }
 
 }
